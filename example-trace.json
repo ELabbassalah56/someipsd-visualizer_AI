@@ -1,0 +1,84 @@
+{
+  "messages": [
+    {
+      "line": 100,
+      "time": "10:30:00.000000",
+      "src": "192.168.1.10",
+      "dst": "239.255.0.1",
+      "type": "Find",
+      "serviceId": "0x5678",
+      "instanceId": "0xFFFF",
+      "msg": "Client searching for Navigation Service"
+    },
+    {
+      "line": 150,
+      "time": "10:30:00.100000",
+      "src": "192.168.1.20",
+      "dst": "239.255.0.1",
+      "type": "Offer",
+      "serviceId": "0x5678",
+      "instanceId": "0x0001",
+      "majorVersion": 2,
+      "minorVersion": 1,
+      "msg": "Navigation Service available"
+    },
+    {
+      "line": 200,
+      "time": "10:30:00.150000",
+      "src": "192.168.1.10",
+      "dst": "192.168.1.20",
+      "type": "Subscribe",
+      "serviceId": "0x5678",
+      "instanceId": "0x0001",
+      "msg": "Subscribe to Navigation updates"
+    },
+    {
+      "line": 500,
+      "time": "10:30:30.000000",
+      "src": "192.168.1.10",
+      "dst": "192.168.1.20",
+      "type": "Unsubscribe",
+      "serviceId": "0x5678",
+      "instanceId": "0x0001",
+      "msg": "Unsubscribe from Navigation updates"
+    },
+    {
+      "line": 550,
+      "time": "10:30:35.000000",
+      "src": "192.168.1.20",
+      "dst": "239.255.0.1",
+      "type": "StopOffer",
+      "serviceId": "0x5678",
+      "instanceId": "0x0001",
+      "msg": "Navigation Service stopped"
+    }
+  ],
+  "phases": [
+    {
+      "start": 0,
+      "end": 0,
+      "name": "Service Discovery",
+      "color": "bg-blue-500/20",
+      "description": "Client searching for service"
+    },
+    {
+      "start": 1,
+      "end": 2,
+      "name": "Service Active",
+      "color": "bg-green-500/20",
+      "description": "Service offered and subscribed"
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "name": "Service Shutdown",
+      "color": "bg-orange-500/20",
+      "description": "Unsubscribe and service stopped"
+    }
+  ],
+  "metadata": {
+    "captureDate": "2024-11-10",
+    "source": "Example trace for testing",
+    "description": "Simple SOME/IP-SD session with Navigation Service"
+  }
+}
