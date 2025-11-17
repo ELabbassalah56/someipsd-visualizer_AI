@@ -1,0 +1,186 @@
+{
+  "messages": [
+    {
+      "line": 151400,
+      "time": "15:03:15.31104",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #1"
+    },
+    {
+      "line": 151401,
+      "time": "15:03:15.31108",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #2"
+    },
+    {
+      "line": 151402,
+      "time": "15:03:15.31108",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #3"
+    },
+    {
+      "line": 151403,
+      "time": "15:03:15.31108",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #4"
+    },
+    {
+      "line": 151757,
+      "time": "15:03:15.34231",
+      "src": "10.10.1.99",
+      "dst": "10.10.1.90",
+      "type": "SubscribeAck",
+      "msg": "SubscribeAck Service #7"
+    },
+    {
+      "line": 153040,
+      "time": "15:03:15.53136",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #9"
+    },
+    {
+      "line": 153041,
+      "time": "15:03:15.53140",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #10"
+    },
+    {
+      "line": 153042,
+      "time": "15:03:15.53140",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #11"
+    },
+    {
+      "line": 153043,
+      "time": "15:03:15.53140",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #12"
+    },
+    {
+      "line": 153080,
+      "time": "15:03:15.53355",
+      "src": "10.10.1.90",
+      "dst": "10.10.1.99",
+      "type": "Subscribe",
+      "msg": "Subscribe Service #13"
+    },
+    {
+      "line": 153084,
+      "time": "15:03:15.53359",
+      "src": "10.10.1.90",
+      "dst": "10.10.1.99",
+      "type": "Subscribe",
+      "msg": "Subscribe Service #14"
+    },
+    {
+      "line": 153093,
+      "time": "15:03:15.53525",
+      "src": "10.10.1.99",
+      "dst": "10.10.1.90",
+      "type": "SubscribeAck",
+      "msg": "SubscribeAck Service #15"
+    },
+    {
+      "line": 153094,
+      "time": "15:03:15.53529",
+      "src": "10.10.1.99",
+      "dst": "10.10.1.90",
+      "type": "SubscribeAck",
+      "msg": "SubscribeAck Service #16"
+    },
+    {
+      "line": 155897,
+      "time": "15:03:15.97038",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #17"
+    },
+    {
+      "line": 155898,
+      "time": "15:03:15.97042",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #18"
+    },
+    {
+      "line": 155899,
+      "time": "15:03:15.97042",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #19"
+    },
+    {
+      "line": 155900,
+      "time": "15:03:15.97042",
+      "src": "10.10.1.99",
+      "dst": "239.10.0.2",
+      "type": "Offer",
+      "msg": "Offer Service #20"
+    },
+    {
+      "line": 155916,
+      "time": "15:03:15.97217",
+      "src": "10.10.1.90",
+      "dst": "10.10.1.99",
+      "type": "Subscribe",
+      "msg": "Subscribe Service #21"
+    },
+    {
+      "line": 155917,
+      "time": "15:03:15.97221",
+      "src": "10.10.1.90",
+      "dst": "10.10.1.99",
+      "type": "Subscribe",
+      "msg": "Subscribe Service #22"
+    },
+    {
+      "line": 155948,
+      "time": "15:03:15.97387",
+      "src": "10.10.1.99",
+      "dst": "10.10.1.90",
+      "type": "SubscribeAck",
+      "msg": "SubscribeAck Service #23"
+    },
+    {
+      "line": 155949,
+      "time": "15:03:15.97390",
+      "src": "10.10.1.99",
+      "dst": "10.10.1.90",
+      "type": "SubscribeAck",
+      "msg": "SubscribeAck Service #24"
+    }
+  ],
+  "phases": [
+    {
+      "start": 0,
+      "end": 0,
+      "name": "Offer Received",
+      "color": "bg-green-500/20",
+      "description": "Service discovered (Should stop Finds!)"
+    }
+  ],
+  "metadata": {
+    "captureDate": "2025-11-17",
+    "source": "Converted from Wireshark trace",
+    "description": "Trace with 24 messages"
+  }
+}

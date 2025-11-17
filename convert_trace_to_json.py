@@ -20,35 +20,46 @@ def parse_message_type(protocol_info: str) -> str:
         return 'Find'
     elif '[Offer]' in protocol_info:
         return 'Offer'
-    elif '[Subscribe]' in protocol_info:
+    elif '[Subscribe]' in protocol_info and '[SubscribeAck]' not in protocol_info:
         return 'Subscribe'
+    elif '[SubscribeAck]' in protocol_info:
+        return 'SubscribeAck'
     elif '[Unsubscribe]' in protocol_info or '[StopSubscribe]' in protocol_info:
         return 'Unsubscribe'
     elif '[StopOffer]' in protocol_info:
         return 'StopOffer'
     else:
-        return 'Find'  # Default
+        return 'Unknown'
 
 def parse_trace_line(line: str, line_count: int) -> Optional[Dict]:
     """Parse a single trace line into a message dictionary."""
+    # Support both space and tab separators
     # Pattern: line_num timestamp delta session_id src dst protocol length info
-    # Example: 561 09:00:34.81522 0.00000 0x000e 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find]
     
-    pattern = r'(\d+)\s+([\d:\.]+)\s+([\d\.]+)\s+(0x[0-9a-fA-F]+)\s+([\d\.]+)\s+([\d\.]+)\s+(\S+)\s+(\d+)\s+(.+)'
-    match = re.match(pattern, line.strip())
+    # First try tab-separated format
+    parts = line.strip().split('\t')
+    if len(parts) >= 9:
+        line_num, timestamp, delta, session_id, src, dst, protocol, length = parts[:8]
+        info = '\t'.join(parts[8:])  # Rejoin in case info has tabs
+    else:
+        # Try space-separated format
+        pattern = r'(\d+)\s+([\d:\.]+)\s+([\d\.]+s?)\s+(0x[0-9a-fA-F]+)\s+([\d\.]+)\s+([\d\.]+)\s+(\S+)\s+(\d+)\s+(.+)'
+        match = re.match(pattern, line.strip())
+        
+        if not match:
+            print(f"Warning: Could not parse line {line_count}: {line[:50]}...", file=sys.stderr)
+            return None
+        
+        line_num, timestamp, delta, session_id, src, dst, protocol, length, info = match.groups()
     
-    if not match:
+    # Skip non-SOME/IP-SD lines
+    if 'SOME/IP' not in protocol:
         return None
-    
-    line_num, timestamp, delta, session_id, src, dst, protocol, length, info = match.groups()
     
     msg_type = parse_message_type(info)
     
     # Create message description
     msg_desc = f"{msg_type} Service #{line_count}"
-    
-    # Detect if this is likely an anomaly (Find after Offer)
-    # This will be done by the visualizer's detectAnomalies function
     
     message = {
         "line": int(line_num),
@@ -58,9 +69,6 @@ def parse_trace_line(line: str, line_count: int) -> Optional[Dict]:
         "type": msg_type,
         "msg": msg_desc
     }
-    
-    # Add optional fields if available
-    # You can extend this to parse service ID, instance ID from the trace if available
     
     return message
 
@@ -137,6 +145,10 @@ def convert_trace_to_json(trace_text: str, output_file: Optional[str] = None) ->
         if message:
             messages.append(message)
     
+    if not messages:
+        print("Error: No valid messages parsed from input!", file=sys.stderr)
+        sys.exit(1)
+    
     # Detect phases
     phases = detect_phases(messages)
     
@@ -187,24 +199,4 @@ def main():
     convert_trace_to_json(trace_text, output_file)
 
 if __name__ == '__main__':
-    # Example trace data (can be used for testing)
-    EXAMPLE_TRACE = """
-561 09:00:34.81522 0.00000 0x000e 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-819 09:00:34.88490 0.00000 0x0041 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-1248 09:00:34.98238 0.00000 0x00a9 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-1698 09:00:35.20145 0.00000 0x010e 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-1728 09:00:35.20145 0.00000 0x000e 10.20.15.255 239.20.0.2 SOME/IP-SD 102 SOME/IP Service Discovery Protocol [Offer] 
-2523 09:00:35.64289 0.00000 0x0178 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-3120 09:00:36.52188 0.00000 0x01d8 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-3546 09:00:38.28596 0.00000 0x0231 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-3873 09:00:41.80579 0.00000 0x028d 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-4206 09:00:48.84589 0.00000 0x02e9 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find] 
-4812 09:01:02.92474 0.00000 0x0346 10.20.1.99 239.20.0.2 SOME/IP-SD 90 SOME/IP Service Discovery Protocol [Find]
-"""
-    
-    # If run directly with no arguments, process the example
-    if len(sys.argv) == 1:
-        print("Processing example trace data...", file=sys.stderr)
-        convert_trace_to_json(EXAMPLE_TRACE, "example_output.json")
-    else:
-        main()
+    main()
